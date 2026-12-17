@@ -43,13 +43,13 @@ pub struct App {
     exit: bool,
 }
 
-#[derive(Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Default, PartialEq, Eq, PartialOrd, Ord, Clone)]
 pub struct ServiceInfo {
-    pub names: String,
-    pub codes: String,
-    pub start_type: String,
-    pub status: String,
-    pub desc: String,
+    names: String,
+    codes: String,
+    start_type: String,
+    status: String,
+    desc: String,
 }
 
 #[derive(Default)]
@@ -60,7 +60,6 @@ pub struct ScrollbarList {
     scroll_state: ScrollbarState,
     name_selected: Vec<String>,
     code_selected: Vec<String>,
-    idx_selected: Vec<usize>,
 }
 
 #[derive(Default)]

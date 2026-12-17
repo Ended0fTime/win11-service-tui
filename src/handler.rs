@@ -184,9 +184,10 @@ impl App{
     }
 
     fn update_statuses(&mut self, code_selected: &[String]) {
-        for (i, code) in code_selected.iter().enumerate() {
-            self.service_info[self.services.idx_selected[i]].status = services::update_service_status(code);
-            self.service_info[self.services.idx_selected[i]].start_type = services::update_service_start_type(code);
+        for code in code_selected.iter() {
+            let idx = self.service_info.iter().position(|serv| serv.codes.contains(code)).expect("Can't find service to update");
+            self.service_info[idx].status = services::update_service_status(code);
+            self.service_info[idx].start_type = services::update_service_start_type(code);
         }
     }
     
@@ -206,13 +207,14 @@ impl App{
                 if !check_dupe(&self.services.name_selected, selection) {
                     self.services.name_selected.push((self.service_info[self.services.idx].names).to_string());
                     self.services.code_selected.push((self.service_info[self.services.idx].codes).to_string());
-                    self.services.idx_selected.push(self.services.idx);
+                }
+                else {
+                    self.cmd_output_primary = "Can't select the same service twice.".to_string();
                 }
             },
             KeyCode::Char('r') | KeyCode::Char('R') => {
                 self.services.name_selected.pop();
                 self.services.code_selected.pop();
-                self.services.idx_selected.pop();
             },
             KeyCode::Char('f') | KeyCode::Char('F') => {
                 self.ui_state = UiMode::Search;
@@ -403,12 +405,6 @@ impl App{
         if self.services.name_selected.is_empty() {
             self.services.name_selected.extend(SERVICES_SAFE.iter().map(|x| x.to_string()));
             self.services.code_selected.extend(SERVICES_SAFE_SHORT.iter().map(|x| x.to_string()));
-            let codes = self.services.code_selected.to_owned();
-            let idx_telemetry = self.service_info
-                .iter()
-                .enumerate()
-                .filter_map(|(idx, s)| codes.iter().any(|code| s.codes.eq_ignore_ascii_case(code)).then_some(idx)).collect();
-            self.services.idx_selected = idx_telemetry;
         }
     }
     

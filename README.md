@@ -12,7 +12,7 @@ Features:
 
 <br>
 
-The program will prompt for **administrator privileges** as it is a hard requirement to modify services.
+The program will prompt for <u>**administrator privileges**</u> as it is a hard requirement to modify services.
 
 <br>
 

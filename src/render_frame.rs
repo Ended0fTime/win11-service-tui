@@ -330,8 +330,8 @@ impl App {
 
         frame.render_stateful_widget(list_services_count,self.layout.chunks_screen_inner[0], &mut self.services.list_state);
         frame.render_stateful_widget(list_services,self.layout.chunks_screen_inner[1], &mut self.services.list_state);
-        frame.render_stateful_widget(list_start_type,self.layout.chunks_screen_inner[2], &mut self.services.list_state);
-        frame.render_stateful_widget(list_status,self.layout.chunks_screen_inner[3], &mut self.services.list_state);
+        frame.render_stateful_widget(list_status,self.layout.chunks_screen_inner[2], &mut self.services.list_state);
+        frame.render_stateful_widget(list_start_type,self.layout.chunks_screen_inner[3], &mut self.services.list_state);
         frame.render_stateful_widget(scrollbar, self.layout.chunks_screen_inner[4], &mut self.services.scroll_state);
     }
 
