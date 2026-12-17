@@ -17,7 +17,7 @@ const CLR_GREEN: Color = Rgb(38, 255, 38);
 
 const BTN_TEL: Color = CLR_WHITE;
 const BTN_TEL_ON: Color = CLR_WHITE;
-const BTN_RESET: Color = CLR_WHITE;
+const BTN_RESET_ON: Color = CLR_WHITE;
 const ALL_BORDERS: Color = CLR_WHITE;
 const BG_SEARCHLIST: Color = CLR_LIGHT_YELLOW;
 const FG_SEARCHLIST: Color = CLR_BLACK;
@@ -234,7 +234,6 @@ impl App {
 
 
     fn render_main(&mut self, frame: &mut Frame) {
-        // Outer frames
         let title = Line::from(" Win11 Service TUI ").fg(CLR_WHITE).italic();
         let keybind_guide = Line::from(" <Q>Exit <E/Enter>Select <R>Remove <F>Find <A>Actions <Z-V>Sort").fg(CLR_WHITE).italic().centered();
         let block_left_upper = Block::bordered()
@@ -259,15 +258,15 @@ impl App {
             .centered()
             .block(Block::new().padding(Padding::new(1, 1, 4, 0)));
         let mut button1 = create_button("1.Telemetry".to_string(), CLR_WHITE, BTN_TEL);
-        let mut button2 = create_button("2.Clear".to_string(), CLR_WHITE, BTN_RESET);
+        let mut button2 = create_button("2.Clear".to_string(), CLR_WHITE, BTN_TEL);
 
         // Color management based on events
         match self.mouse_pos {
             Some(Button::Button1) => {
-                button1 = create_button("1.Telemetry".to_string(), CLR_WHITE, BTN_TEL_ON).bold();
+                button1 = create_button("1.Telemetry".to_string(), BTN_TEL_ON, BTN_TEL_ON).bold();
             }
             Some(Button::Button2) => {
-                button2 = create_button("2.Clear".to_string(), CLR_WHITE, BTN_RESET).bold();
+                button2 = create_button("2.Clear".to_string(), BTN_RESET_ON, BTN_RESET_ON).bold();
             }
             _ => {}
         }

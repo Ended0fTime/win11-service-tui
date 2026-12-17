@@ -30,7 +30,6 @@ pub fn get_service_metadata() -> Vec<ServiceInfo> {
         }
     }
     services
-
 }
 
 pub fn start_services(services_codes: &[String]) -> Result<String, String> {
