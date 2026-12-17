@@ -1,4 +1,4 @@
 /target
 /THIRD-PARTY-LICENSES.html
-/about.hbs
-/about.toml
+assets/about.hbs
+assets/about.toml
