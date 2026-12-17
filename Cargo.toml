@@ -1,7 +1,13 @@
 [package]
 name = "win11-service-tui"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+authors = ["Ended0fTime"]
+description = "A CLI tool to manage services in Windows 11"
+license = "MIT"
+repository = "https://github.com/Ended0fTime/win11-service-tui"
+keywords = ["cli", "tool", "rust"]
+categories = ["command-line-utlities"]
 
 [dependencies]
 anyhow = "1.0.105"
