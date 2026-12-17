@@ -1,6 +1,6 @@
 # Windows 11 Service TUI
 
-TUI to perform actions on windows services, lightweight alternative to services.msc. <br>
+TUI to manage services in Windows 11. A lightweight alternative to services.msc. <br>
 Written in Rust with Anyhow, Ratatui & Crossterm. <br>
 
 Features:
@@ -10,6 +10,12 @@ Features:
 - Batch actions: Start, Stop, Modify start type
 - Preset list of telemetry services 
 
+<br>
+
+The program will prompt for **administrator privileges** as it is a hard requirement to modify services.
+
+<br>
+
 ## Layout  
 
 ![alt text](docs/image.png)  
@@ -17,7 +23,9 @@ Features:
 The UI is functionally split into 3 modes of input: Main, Search, Action.    
 Main -> service selection & entering other modes  
 Search -> search services by display name  
-Action -> select & perform action on selected services  
+Action -> select & perform action on selected services  <br>
+
+<br>
 
 ## Keybinding  
   
@@ -35,8 +43,7 @@ Action -> select & perform action on selected services
 |  | C | sort by start_type (Asc / Desc toggle) |
 |  | V | sort by status (Asc / Desc toggle) |
 |  | 1 | select batch of telemetry services |
-|  | 2 | select custom batch of services (WIP) |
-|  | 3 | clear selection |
+|  | 2 | clear selection |
 | Search | Esc | return to Main mode | 
 |  | Enter | go to service from the search list or exit if empty |
 |  | Any char / symbol | treated as searchbar input |
@@ -51,5 +58,10 @@ Action -> select & perform action on selected services
 |  | 5 | to set selected services to Manually Triggered |
 |  | 6 | to set selected services to Disabled |
 
+<br>
+<br>
+
+Only supported and tested on Windows 11.
+Although untested, Windows 10 should be compatible as well.
 
 
