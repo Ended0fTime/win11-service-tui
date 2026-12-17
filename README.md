@@ -1,6 +1,6 @@
 # Windows 11 Service TUI
 
-TUI to manage services in Windows 11. A lightweight alternative to services.msc. <br>
+TUI to view and manage services in Windows 11. A lightweight alternative to services.msc. <br>
 Written in Rust with Anyhow, Ratatui & Crossterm. <br>
 
 Features:
@@ -61,7 +61,7 @@ Action -> select & perform action on selected services  <br>
 <br>
 <br>
 
-Only supported and tested on Windows 11.
+Only supported and tested on Windows 11.<br>
 Although untested, Windows 10 should be compatible as well.
 
 
